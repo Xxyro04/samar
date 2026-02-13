@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Samar 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  background:url("./cat.jpg") no-repeat top center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Overlay */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  z-index:0;
+}
+
+/* Stars */
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:1;
+}
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:0.2;}to{opacity:1;}}
+
+/* Shooting stars */
+.shooting-star{
+  position:absolute;
+  width:2px;
+  height:80px;
+  background:white;
+  opacity:0;
+  transform:rotate(-45deg);
+  animation:shoot 2s linear infinite;
+}
+@keyframes shoot{
+  0%{opacity:1;transform:translateX(0) translateY(0) rotate(-45deg);}
+  100%{opacity:0;transform:translateX(500px) translateY(-500px) rotate(-45deg);}
+}
+
+.card{
+  position:relative;
+  z-index:2;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(12px);
+  border-radius:30px;
+  padding:45px 35px;
+  width:380px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.5);
+  animation:float 4s ease-in-out infinite;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:2.2em;
+  color:#fff;
+  margin-bottom:15px;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:3px solid white;
+  width:0;
+  animation:typing 3s steps(20,end) forwards, blink .7s infinite;
+}
+@keyframes typing{to{width:100%;}}
+@keyframes blink{50%{border-color:transparent;}}
+
+p{color:#fff;font-size:1.1em;line-height:1.7;}
+
+.buttons{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  margin-top:25px;
+  position:relative;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:1em;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+}
+
+.yes{
+  background:#ff5c8a;
+  color:white;
+}
+.yes:hover{transform:scale(1.08);background:#ff3366;}
+
+.ofcourse{
+  background:white;
+  color:#ff5c8a;
+  font-weight:600;
+}
+.ofcourse:hover{transform:scale(1.08);background:#ffe3ec;}
+
+/* No button that runs away */
+.no{
+  background:#fff;
+  color:#ff5c8a;
+  font-weight:600;
+  position:absolute;
+}
+.no:hover{cursor:pointer;}
+
+/* Love message */
+#love{
+  display:none;
+  margin-top:25px;
+  font-size:1.3em;
+  color:white;
+  animation:fade 1.2s ease;
+}
+
+/* Hearts flying */
+.heart{
+  position:absolute;
+  font-size:20px;
+  pointer-events:none;
+  animation:fly 1s ease-out forwards;
+}
+@keyframes fly{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-150px) scale(1.5);opacity:0;}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(0.8);}
+  to{opacity:1;transform:scale(1);}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="shooting-stars"></div>
+
+<audio id="bgMusic" loop>
+  <source src="./perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Samar 💖</h1>
+
+  <p>
+    You are my favorite feeling ✨<br>
+    My calm, my smile, my everything 🤍<br><br>
+    Will you be my Valentine?
+  </p>
+
+  <div class="buttons">
+    <button class="yes">Yes 💖</button>
+    <button class="ofcourse">Of course 😍</button>
+    <button class="no">No 😅</button>
+  </div>
+
+  <div id="love">
+    Yaaay 😍💘<br>
+    I love you endlessly<br>
+    Today • Tomorrow • Always ♾️
+  </div>
+</div>
+
+<script>
+/* 🌟 Generate stars */
+const starsContainer = document.querySelector('.stars');
+for(let i=0;i<80;i++){
+  const star=document.createElement('div');
+  star.classList.add('star');
+  star.style.top=Math.random()*100+'vh';
+  star.style.left=Math.random()*100+'vw';
+  star.style.animationDuration=(1+Math.random()*2)+'s';
+  starsContainer.appendChild(star);
+}
+
+/* 🌠 Shooting stars */
+setInterval(()=>{
+  const shooting=document.createElement('div');
+  shooting.classList.add('shooting-star');
+  shooting.style.top=Math.random()*50+'vh';
+  shooting.style.left='-100px';
+  document.body.appendChild(shooting);
+  setTimeout(()=>shooting.remove(),2000);
+},3000);
+
+/* 🎵 Music fade in */
+const music = document.getElementById("bgMusic");
+const buttons = document.querySelectorAll('.buttons button');
+
+buttons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.getElementById("love").style.display="block";
+
+    music.volume=0;
+    music.play();
+
+    let vol=0;
+    const fade=setInterval(()=>{
+      if(vol<0.7){vol+=0.05;music.volume=vol;}
+      else{clearInterval(fade);}
+    },200);
+
+    // 💖 Hearts flying
+    for(let i=0;i<10;i++){
+      const heart=document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML='💖';
+      const rect=btn.getBoundingClientRect();
+      heart.style.left=rect.left + rect.width/2 + (Math.random()*30-15) + 'px';
+      heart.style.top=rect.top + 'px';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),1000);
+    }
+  });
+});
+
+/* 🏃‍♂️ No button runs away */
+const noBtn=document.querySelector('.no');
+const card=document.querySelector('.card');
+
+noBtn.addEventListener('mouseenter', ()=>{
+  const maxX=card.offsetWidth- noBtn.offsetWidth;
+  const maxY=card.offsetHeight- noBtn.offsetHeight;
+  noBtn.style.left=Math.random()*maxX+'px';
+  noBtn.style.top=Math.random()*maxY+'px';
+});
+</script>
+
+</body>
+</html>
